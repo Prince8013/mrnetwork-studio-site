@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MrNetwork Studio — استوديو الكوميديا السينمائية</title>
+<meta name="description" content="MrNetwork Studio — استوديو عربي لإنتاج مشاهد كوميدية سينمائية: مولّد مشاهد، Storyboard تلقائي، شخصيات ثابتة، تحكم في الإيقاع الكوميدي، مؤثرات صوتية، وتصدير فيديو حقيقي.">
+<meta name="theme-color" content="#08090B">
+<meta property="og:title" content="MrNetwork Studio — استوديو الكوميديا السينمائية">
+<meta property="og:description" content="من الفكرة إلى مشهد كوميدي متكامل: مولّد مشاهد، ستوري بورد تلقائي، شخصيات ثابتة، إيقاع كوميدي محسوب، مؤثرات صوتية، وتصدير فيديو.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/cinematic.css">
+<link rel="stylesheet" href="assets/contact.css">
+<link rel="stylesheet" href="assets/ziko.css">
+<link rel="stylesheet" href="assets/fixes.css">
+<link rel="stylesheet" href="assets/export.css">
+<link rel="stylesheet" href="assets/api-ui.css">
+<link rel="stylesheet" href="assets/stream.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23E3A73F'/%3E%3Cpath d='M10 22V10l12 6z' fill='%2308090B'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ================= CINEMATIC FX OVERLAYS ================= -->
+<div class="fx-vignette" aria-hidden="true"></div>
+<div class="fx-grain" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="MrNetwork Studio">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5l16 7-16 7z" fill="#08090B"/><path d="M4 5v14" stroke="#08090B" stroke-width="1.4"/></svg>
+      </span>
+      <span>
+        <b>MrNetwork</b>
+        <small>CINEMATIC COMEDY</small>
+      </span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#modules">الوحدات</a>
+      <a href="#features">الابتكارات</a>
+      <a href="#gallery">الكواليس</a>
+      <a href="#studio">الاستوديو</a>
+      <a href="#examples">أمثلة جاهزة</a>
+      <a href="#ziko">مختبر زيكو</a>
+      <a href="#models">النماذج</a>
+      <a href="#settings">الإعدادات</a>
+      <a href="#solutions">ضد التوقف</a>
+      <a href="#about">عن المطور</a>
+    </nav>
+    <button class="api-pill demo" id="apiPill" aria-label="حالة الاتصال بالنموذج" title="حالة الاتصال">
+      <span class="dot"></span><span class="lbl">وضع Demo</span>
+    </button>
+    <button class="mute-btn" id="muteBtn" aria-label="كتم الصوت" aria-pressed="true" title="تشغيل/كتم المؤثرات الصوتية">
+      <svg class="m-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      <svg class="m-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg>
+    </button>
+    <button class="dev-chip" data-dev-open aria-label="بطاقة المطوّر">
+      <img src="assets/photos/processed/avatar_footer.png" alt="المهندس أحمد حمدي">
+      <span>أحمد حمدي</span>
+    </button>
+    <a href="#studio" class="btn btn-gold btn-sm">افتح الاستوديو</a>
+    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-bg kb par" data-speed="0.10">
+    <img src="assets/photos/processed/hero_bg.jpg" alt="المهندس أحمد حمدي في موقع تصوير سينمائي بأضواء ذهبية" loading="eager">
+  </div>
+  <div class="wrap">
+    <div class="reveal-l">
+      <span class="tagline"><span class="live"></span> الاستوديو شغّال — النسخة الكوميدية 1.0</span>
+      <h1>مشاهد <span class="gold">كوميدية</span><br>بجودة <span class="stroke">سينمائية</span></h1>
+      <p class="lede">مش استوديو تاني بيولّد فيديو وخلاص. MrNetwork بيبني المشهد: مين في اللقطة، الكاميرا فين، الضحكة بتقع امتى بالثانية، والشخصية ثابتة من أول مشهد لآخر مشهد.</p>
+      <div class="hero-cta">
+        <a href="#studio" class="btn btn-gold">جرّب توليد مشهد الآن ↓</a>
+        <a href="#solutions" class="btn btn-ghost">ليه مش بيتوقف؟</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>6</b><span>أدوات جديدة</span></div>
+        <div><b>9</b><span>وحدات إنتاج</span></div>
+        <div><b>0</b><span>توقف صامت</span></div>
+        <div><b>100%</b><span>عربي RTL</span></div>
+      </div>
+    </div>
+
+    <div class="reveal-r">
+      <div class="hero-portrait kb kb-slow">
+        <img src="assets/photos/processed/hero_portrait.jpg" alt="المهندس أحمد حمدي — تصميم وتطوير وتنفيذ MrNetwork Studio">
+        <span class="hp-frame"></span>
+        <span class="hp-badge"><i></i> DIRECTOR'S CHAIR</span>
+        <div class="hp-cap">
+          <b>المهندس أحمد حمدي</b>
+          <span>تصميم وتطوير وتنفيذ المنصة</span>
+        </div>
+      </div>
+      <div class="clapper" style="margin-top:18px">
+        <div class="clapper-card">
+          <div class="clap-top"></div>
+          <div class="clap-body">
+            <div class="clap-row"><span>PROJECT</span><b>قهوة على النيل</b></div>
+            <div class="clap-row"><span>SCENE</span><b>04 / 08</b></div>
+            <div class="clap-row"><span>TAKE</span><b>03 — الكوميديا الحقيقية</b></div>
+            <div class="clap-row"><span>DIRECTOR</span><b>MrNetwork Engine</b></div>
+            <div class="clap-genres">
+              <i class="on">كوميدي</i><i>سينمائي</i><i>ساخر</i><i>وثائقي كاذب</i><i>سكتش</i>
+            </div>
+            <div class="clap-note"><span class="rec-dot"></span> تسجيل — الإيقاع مضبوط على 2.4 ثانية للضربة</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TICKER ================= -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>مولّد مشاهد كوميدية</span><span>Storyboard تلقائي</span><span>شخصيات ثابتة</span><span>تحكم في الإيقاع</span><span>مؤثرات صوتية حقيقية</span><span>تصدير فيديو WebM</span><span>سكربت + SRT</span>
+    <span>مولّد مشاهد كوميدية</span><span>Storyboard تلقائي</span><span>شخصيات ثابتة</span><span>تحكم في الإيقاع</span><span>مؤثرات صوتية حقيقية</span><span>تصدير فيديو WebM</span><span>سكربت + SRT</span>
+  </div>
+</div>
+
+<!-- ================= MODULES ================= -->
+<section id="modules">
+  <div class="sec-bg kb par" data-speed="0.06" aria-hidden="true">
+    <img src="assets/photos/processed/bg_modules.jpg" alt="" loading="lazy">
+  </div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">كل ما تحتاجه في مكان واحد</div>
+      <h2>وحدات الإنتاج في مكان واحد</h2>
+      <p>كل وحدة بتفتح القسم اللي بتشتغل فيه جوه الاستوديو مباشرة: كتابة، تصدير، مؤثرات، وإعدادات.</p>
+    </div>
+
+    <div class="mods">
+      <article class="mod"><div class="n">01</div><h3>◉ مركز القيادة</h3><p>نظرة واحدة على مشاريعك، حالات التوليد، وما يحتاج قراراً منك الآن.</p><div class="tags"><i>مشاريع</i><i>حالة حيّة</i></div><a class="mod-open" href="#settings">شغّال — لوحة الطابور والحالة ←</a></article>
+      <article class="mod"><div class="n">02</div><h3>✎ استوديو السيناريو</h3><p>Hook، مشاهد، حوار، راوي، CTA — بمخرج منظم جاهز للتحويل لفيديو.</p><div class="tags"><i>Hook</i><i>حوار</i><i>CTA</i></div><a class="mod-open" href="#studio">شغّال — افتح الاستوديو ←</a></article>
+      <article class="mod"><div class="n">03</div><h3>▶ مختبر الفيديو</h3><p>توليد مشاهد ونِسب منصات (Reels / TikTok / YouTube) وتصدير حقيقي.</p><div class="tags"><i>MP4</i><i>9:16</i><i>16:9</i></div><a class="mod-open" href="#studio">شغّال — تصدير فيديو حقيقي ←</a></article>
+      <article class="mod"><div class="n">06</div><h3>✦ مختبر المؤثرات</h3><p>مؤثرات بصرية وصوتية كطبقات تُحفظ في المشهد وتُطبَّق وقت التصدير.</p><div class="tags"><i>Layers</i><i>SFX</i></div><a class="mod-open" href="#studio">شغّال — مؤثرات بتتولّد في المتصفح ←</a></article>
+      <article class="mod"><div class="n">09</div><h3>⚙ الإدارة والإعدادات</h3><p>مزوّدون، أولوية، صحة، حصة مرئية، لغة واتجاه، وخصوصية.</p><div class="tags"><i>مزوّدون</i><i>حصة</i><i>RTL</i></div><a class="mod-open" href="#settings">شغّال — الإعدادات والطابور ←</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features">
+  <div class="sec-bg soft kb kb-rev par" data-speed="0.05" aria-hidden="true">
+    <img src="assets/photos/processed/bg_features.jpg" alt="" loading="lazy">
+  </div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">اللي مش موجود في أي استوديو تاني</div>
+      <h2>ست ابتكارات تصنع الفرق</h2>
+      <p>مش مجرد «توليد فيديو». كل أداة هنا بتحل مشكلة حقيقية في صناعة الكوميديا: الاستمرارية، الإيقاع، والصوت.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat"><div class="ico">🎬</div><h3>مولّد المشاهد الكوميدية</h3><p>مش Prompt وخلاص — بتختار الموقف والشخصية ونوع الكوميديا، والمولّد يبني 4 ضربات درامية بإيقاع محسوب.</p><div class="line"></div></div>
+      <div class="feat"><div class="ico">🗂️</div><h3>Storyboard تلقائي</h3><p>المشهد بيتحول فوراً للوحات مرسومة: نوع اللقطة، حركة الكاميرا، النص، والمدة — قابلة للتحرير والتصدير.</p><div class="line"></div></div>
+      <div class="feat"><div class="ico">🧑‍🎤</div><h3>شخصيات ثابتة</h3><p>كل شخصية ليها «بذرة ثبات» (Seed) وبصمة صوت وملابس — نفس الشخصية من أول مشهد لآخر مشهد، بلا انحراف.</p><div class="line"></div></div>
+      <div class="feat"><div class="ico">⏱️</div><h3>تحكم في الإيقاع الكوميدي</h3><p>ثلاثة مقابض: زمن التأسيس، زمن الضربة، وفجوة الضحك. تغييرها يغيّر الإحساس بالكامل — قبل التصدير.</p><div class="line"></div></div>
+      <div class="feat"><div class="ico">🔊</div><h3>مؤثرات صوتية حقيقية</h3><p>مش أسماء في كتالوج: البومة، الضربة، الـwhoosh، والأضحوكة — بتتولّد فعلياً وتُسمع الآن في المتصفح.</p><div class="line"></div></div>
+      <div class="feat"><div class="ico">⬇️</div><h3>تصدير فيديو فعلي</h3><p>المشهد يترسم على Canvas ويُسجَّل فيديو WebM فعلي + ملف SRT للترجمة + JSON للمشروع — بضغطة.</p><div class="line"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <div class="sec-bg soft kb kb-rev par" data-speed="0.05" aria-hidden="true">
+    <img src="assets/photos/processed/bg_features.jpg" alt="" loading="lazy">
+  </div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">من كواليس الاستوديو</div>
+      <h2>لقطات من غرفة المونتاج</h2>
+      <p>نفس الشخص اللي بيبني المشهد — من غرفة السيرفرات للقاعة للاستوديو. اضغط أي لقطة لتكبيرها.</p>
+    </div>
+    <div class="gallery">
+      <figure class="gal-item reveal-s" data-delay="0"><img src="assets/photos/processed/gallery_1.jpg" data-full="assets/photos/processed/gallery_1.jpg" alt="عرض تقديمي عن أمن البيانات" loading="lazy"><figcaption class="gi-cap">عرض تقديمي — أمن البيانات</figcaption></figure>
+      <figure class="gal-item reveal-s" data-delay="70"><img src="assets/photos/processed/gallery_2.jpg" data-full="assets/photos/processed/gallery_2.jpg" alt="العمل على الكود في المكتب" loading="lazy"><figcaption class="gi-cap">غرفة الكود</figcaption></figure>
+      <figure class="gal-item reveal-s" data-delay="140"><img src="assets/photos/processed/gallery_3.jpg" data-full="assets/photos/processed/gallery_3.jpg" alt="ورشة عمل مع الفريق" loading="lazy"><figcaption class="gi-cap">ورشة عمل مع الفريق</figcaption></figure>
+      <figure class="gal-item reveal-s" data-delay="210"><img src="assets/photos/processed/gallery_4.jpg" data-full="assets/photos/processed/gallery_4.jpg" alt="محاضرة على المسرح" loading="lazy"><figcaption class="gi-cap">على المسرح</figcaption></figure>
+      <figure class="gal-item reveal-s" data-delay="0"><img src="assets/photos/processed/gallery_5.jpg" data-full="assets/photos/processed/gallery_5.jpg" alt="العمل على اللابتوب" loading="lazy"><figcaption class="gi-cap">جلسة تطوير</figcaption></figure>
+      <figure class="gal-item reveal-s" data-delay="70"><img src="assets/photos/processed/gallery_6.jpg" data-full="assets/photos/processed/gallery_6.jpg" alt="شرح مخطط الشبكة" loading="lazy"><figcaption class="gi-cap">شرح البنية الشبكية</figcaption></figure>
+      <figure class="gal-item reveal-s" data-delay="140"><img src="assets/photos/processed/gallery_7.jpg" data-full="assets/photos/processed/gallery_7.jpg" alt="صورة تذكارية في القاعة" loading="lazy"><figcaption class="gi-cap">من القاعة</figcaption></figure>
+      <figure class="gal-item reveal-s" data-delay="210"><img src="assets/photos/processed/gallery_8.jpg" data-full="assets/photos/processed/gallery_8.jpg" alt="بوستر سينمائي" loading="lazy"><figcaption class="gi-cap">بوستر سينمائي</figcaption></figure>
+    </div>
+
+    <div class="poster-strip">
+      <article class="poster reveal-s" data-delay="0"><span class="p-tag">NOIR</span><img src="assets/photos/processed/card_poster.jpg" alt="بوستر سينمائي بأسلوب فيلم نوار" loading="lazy"><div class="p-cap"><b>لقطة نوار</b><span>إضاءة عالية التباين</span></div></article>
+      <article class="poster reveal-s" data-delay="80"><span class="p-tag">GOTHIC</span><img src="assets/photos/processed/card_theatre.jpg" alt="بوستر بأسلوب قوطي مسرحي" loading="lazy"><div class="p-cap"><b>مسرح قوطي</b><span>أزياء وإضاءة درامية</span></div></article>
+      <article class="poster reveal-s" data-delay="160"><span class="p-tag">CAFE</span><img src="assets/photos/processed/card_cafe.jpg" alt="مشهد قهوة نهارية" loading="lazy"><div class="p-cap"><b>قهوة نهارية</b><span>كوميديا ملاحظة</span></div></article>
+      <article class="poster reveal-s" data-delay="240"><span class="p-tag">EPIC</span><img src="assets/photos/processed/card_fedora.jpg" alt="بوستر ملحمي بفيدورا" loading="lazy"><div class="p-cap"><b>ملحمي ساخر</b><span>تدرّج ناري</span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STUDIO ================= -->
+<section id="studio">
+  <div class="sec-bg soft kb par" data-speed="0.05" aria-hidden="true">
+    <img src="assets/photos/processed/bg_studio.jpg" alt="" loading="lazy">
+  </div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">استوديو المشاهد — يعمل فعلاً</div>
+      <h2>ابنِ مشهدك من الصفر</h2>
+      <p>سبعة تبويبات متصلة ببعضها: تولّد المشهد → يتكوّن الستوري بورد → تضبط الإيقاع → تسمع المؤثرات → تصدّر فيديو. كل حاجة في المتصفح، من غير أي انتظار.</p>
+    </div>
+
+    <div class="studio">
+      <div class="studio-tabs" role="tablist" aria-label="أدوات الاستوديو">
+        <button class="tab on" role="tab" aria-selected="true" data-tab="scene">🎬 توليد المشهد</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="board">🗂️ Storyboard</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="chars">🧑‍🎤 الشخصيات</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="rhythm">⏱️ الإيقاع</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="sfx">🔊 المؤثرات</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="export">⬇️ التصدير</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="stream">🔴 البث الحي</button>
+      </div>
+
+      <!-- ---- SCENE ---- -->
+      <div class="tabpane on" id="pane-scene" role="tabpanel">
+        <div class="demo-grid">
+          <div class="panel">
+            <h3>مدخلات المشهد</h3>
+            <p class="hint">اختار الموقف ونوع الكوميديا — المولّد هيبني الضربات الأربع.</p>
+            <div class="field">
+              <label for="subject">فكرة المشهد <span>حدّد موضوعاً واحداً</span></label>
+              <input type="text" id="subject" placeholder="مثال: إعلان عن قهوة على النيل" value="إعلان عن قهوة على النيل">
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label for="setting">المكان</label>
+                <select id="setting">
+                  <option>كورنيش النيل</option>
+                  <option>قهوة شعبية</option>
+                  <option>مكتب صغير</option>
+                  <option>سوق الخضار</option>
+                  <option>استوديو تصوير</option>
+                  <option>أسانسير عمارة</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="genre">نوع الكوميديا</label>
+                <select id="genre">
+                  <option value="deadpan">😐 ساخر بلا تعبير</option>
+                  <option value="slapstick">🤸 غلتة جسدية</option>
+                  <option value="mockumentary">🎥 وثائقي كاذب</option>
+                  <option value="absurd">🌀 عبثي</option>
+                  <option value="observational">👀 ملاحظة يومية</option>
+                  <option value="standup">🎤 ستاند أب</option>
+                  <option value="sketch">🎭 سكيتش</option>
+                  <option value="parody">🎬 بارودي</option>
+                  <option value="political">🏛️ ساخر سياسي</option>
+                  <option value="sitcom">🛋️ كوميديا مواقف</option>
+                  <option value="dark">🌑 كوميديا سوداء خفيفة</option>
+                  <option value="romcom">💘 كوميديا رومانسية</option>
+                  <option value="horror">👻 كوميديا رعب</option>
+                </select>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label for="tone">النبرة</label>
+                <select id="tone"><option>مصري شعبي</option><option>فصحى ساخرة</option><option>خليجي خفيف</option></select>
+              </div>
+              <div class="field">
+                <label for="beats">عدد اللقطات <b id="beatsVal">4</b></label>
+                <input type="range" id="beats" min="3" max="6" value="4" step="1">
+              </div>
+            </div>
+            <div class="field">
+              <label for="charSel">الشخصية الرئيسية</label>
+              <select id="charSel"></select>
+            </div>
+            <button class="btn btn-gold" id="genBtn" style="width:100%">◆ ولّد المشهد</button>
+            <p class="hint" style="margin:12px 0 0">توليد محلي تجريبي (Demo) — نفس البنية تتصل بالنموذج في النسخة السحابية.</p>
+          </div>
+
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px">
+              <h3 style="margin:0">المشهد المولَّد</h3>
+              <button class="btn btn-ghost btn-sm" id="copyScene">نسخ السكربت</button>
+            </div>
+            <div class="scene-out" id="sceneOut"><div class="empty">اكتب فكرة واضغط «ولّد المشهد» —<br>هتلاقي الضربات الأربع وحركة الكاميرا ونوع كل لقطة.</div></div>
+            <div class="meta-line" id="sceneMeta"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- BOARD ---- -->
+      <div class="tabpane" id="pane-board" role="tabpanel">
+        <div class="board-head">
+          <div>
+            <h3 style="font-size:18px;margin-bottom:2px">الستوري بورد التلقائي</h3>
+            <p class="hint" style="margin:0">كل لوحة = لقطة. اضغط على أي لوحة لتعديل وصفها أو نوعها.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-ghost btn-sm" id="rebuildBoard">↻ أعد البناء من المشهد</button>
+            <button class="btn btn-ghost btn-sm" id="downloadBoard">⬇ JSON</button>
+          </div>
+        </div>
+        <div class="board-grid" id="boardGrid">
+          <div class="empty" style="grid-column:1/-1">لسه مفيش مشهد — روح تبويب «توليد المشهد» وابدأ.</div>
+        </div>
+      </div>
+
+      <!-- ---- CHARACTERS ---- -->
+      <div class="tabpane" id="pane-chars" role="tabpanel">
+        <div class="demo-grid">
+          <div class="panel">
+            <h3>إضافة شخصية</h3>
+            <p class="hint">البذرة (Seed) هي سر الثبات: نفس البذرة = نفس الوش في كل مشهد.</p>
+            <div class="field"><label for="cName">اسم الشخصية</label><input type="text" id="cName" placeholder="مثال: عم صابر"></div>
+            <div class="two-col">
+              <div class="field"><label for="cAge">السن</label><select id="cAge"><option>20–30</option><option>30–45</option><option>45–60</option><option>60+</option></select></div>
+              <div class="field"><label for="cLook">الشكل</label><select id="cLook"><option>شارب كبير</option><option>نضارة سميكة</option><option>صلع لامع</option><option>لحية مرتبة</option><option>شعر مجعّد</option></select></div>
+            </div>
+            <div class="field"><label for="cVoice">بصمة الصوت</label><select id="cVoice"><option>جهوري بطيء</option><option>سريع متوتر</option><option>هادي ساخر</option><option>طفولي حالم</option></select></div>
+            <div class="field"><label for="cQuirk">العلامة الكوميدية</label><input type="text" id="cQuirk" placeholder="مثال: بيقول «يعني» قبل كل جملة" value="بيقول «يعني» قبل كل جملة"></div>
+            <button class="btn btn-gold" id="addChar" style="width:100%">+ أضف الشخصية</button>
+          </div>
+          <div class="panel">
+            <h3>خزنة الشخصيات</h3>
+            <p class="hint">الشخصيات المقفولة بتتكرر بنفس الملامح في كل المشاريع.</p>
+            <div class="char-list" id="charList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- RHYTHM ---- -->
+      <div class="tabpane" id="pane-rhythm" role="tabpanel">
+        <div class="demo-grid">
+          <div class="panel">
+            <h3>مقابض الإيقاع</h3>
+            <p class="hint">الكوميديا توقيت مش كلام. جرّب تحرّك المقابض وشوف المنحنى.</p>
+            <div class="field"><label for="setup">زمن التأسيس <b id="setupVal">2.8s</b></label><input type="range" id="setup" min="0.5" max="6" step="0.1" value="2.8"></div>
+            <div class="field"><label for="punch">زمن الضربة <b id="punchVal">0.9s</b></label><input type="range" id="punch" min="0.3" max="3" step="0.1" value="0.9"></div>
+            <div class="field"><label for="gap">فجوة الضحك <b id="gapVal">1.4s</b></label><input type="range" id="gap" min="0" max="4" step="0.1" value="1.4"></div>
+            <div class="field"><label for="callbacks">عدد الـ Callbacks <b id="callbacksVal">1</b></label><input type="range" id="callbacks" min="0" max="3" step="1" value="1"></div>
+            <div class="rhythm-verdict" id="rhythmVerdict"></div>
+          </div>
+          <div class="panel">
+            <h3>منحنى الضحك</h3>
+            <p class="hint">كل عمود = لحظة في المشهد. الذروة هي الضربة.</p>
+            <div class="chart" id="chart"></div>
+            <div class="rhythm-legend"><span><i style="background:var(--gold)"></i> تأسيس</span><span><i style="background:var(--red)"></i> ضربة</span><span><i style="background:var(--jade)"></i> أرضية</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- SFX ---- -->
+      <div class="tabpane" id="pane-sfx" role="tabpanel">
+        <div class="panel" style="margin-bottom:16px">
+          <h3>مكتبة المؤثرات — بتتولّد لحظياً</h3>
+          <p class="hint">اضغط أي زر وهتسمع الصوت فعلاً (Web Audio). مفيش ملفات ولا انتظار تحميل.</p>
+          <div class="sfx-grid" id="sfxGrid"></div>
+          <div class="sfx-note">💡 جرّب «Ba-Dum-Tss» بعد أي ضربة — دي أشهر علامة نهاية سكتش كوميدي.</div>
+        </div>
+      </div>
+
+      <!-- ---- EXPORT ---- -->
+      <div class="tabpane" id="pane-export" role="tabpanel">
+        <div class="demo-grid">
+          <div class="panel">
+            <h3>تصدير الفيديو</h3>
+            <p class="hint">الفيديو بيترسم على Canvas وبيتسجل فعلياً — بصيغة <b>WebM</b> أو <b>MP4</b>. الصوت بيتضمّ لو المتصفح سمح لمحرك الصوت يشتغل؛ لو رفضه، التصدير بيكمّل من غير صوت والرسالة بتقولك كده صريح.</p>
+            <div class="two-col">
+              <div class="field"><label for="exRatio">المقاس</label><select id="exRatio"><option value="16:9">16:9 — يوتيوب</option><option value="9:16">9:16 — ريلز/تيك توك</option><option value="1:1">1:1 — إنستجرام</option></select></div>
+              <div class="field"><label for="exSecs">مدة كل لقطة <b id="exSecsVal">2s</b></label><input type="range" id="exSecs" min="1" max="5" step="0.5" value="2"></div>
+            </div>
+            <div class="field"><label for="exCaption">عنوان الفيديو</label><input type="text" id="exCaption" value="قهوة على النيل — سكتش كوميدي"></div>
+
+            <div class="field">
+              <label for="exFormat">صيغة التصدير</label>
+              <select id="exFormat">
+                <option value="webm">WebM — VP9 + Opus (أسرع، حجم أصغر)</option>
+                <option value="mp4" selected>MP4 — H.264 + AAC (متوافق مع كل الأجهزة)</option>
+              </select>
+              <div class="fmt-note" id="fmtNote">بنتحقق من دعم المتصفح…</div>
+            </div>
+
+            <div class="field">
+              <label for="exAudio" style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                <input type="checkbox" id="exAudio" checked style="width:auto;margin:0">
+                <span>دمج الصوت في الفيديو (مؤثرات الموقع)</span>
+              </label>
+              <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
+                <span class="hint" style="margin:0;white-space:nowrap">مستوى الصوت</span>
+                <input type="range" id="exVol" min="0" max="100" step="5" value="90" style="flex:1">
+                <b id="exVolVal" style="font-family:var(--mono);font-size:12px;color:var(--gold)">90%</b>
+              </div>
+            </div>
+
+            <button class="btn btn-gold" id="recordBtn" style="width:100%">● سجّل وصدّر الفيديو</button>
+            <div class="rec-progress" id="recProgress" style="display:none"><i></i></div>
+            <div class="rec-stage" id="recStage"></div>
+            <button class="btn btn-ghost btn-sm" id="cancelRec" style="display:none;width:100%;margin-top:8px">■ إلغاء التصدير</button>
+            <div class="two-col" style="margin-top:10px">
+              <button class="btn btn-ghost btn-sm" id="srtBtn">⬇ ملف SRT</button>
+              <button class="btn btn-ghost btn-sm" id="jsonBtn">⬇ مشروع JSON</button>
+            </div>
+            <div class="rec-status" id="recStatus"></div>
+            <p class="hint" style="margin:10px 0 0">MP4 بيتعمل بتحويل حقيقي لـ H.264 + AAC جوه المتصفح (ffmpeg.wasm) — أول مرة بيحمّل المحوّل (~32 ميجا) وبعدها بيبقى جاهز. لو حاجة مش مدعومة، الرسالة هتقولك السبب وترجع لصيغة شغّالة تلقائياً.</p>
+          </div>
+          <div class="panel">
+            <h3>المعاينة</h3>
+            <p class="hint">إطار حي من المشهد — نفس اللي بيتسجل.</p>
+            <div class="canvas-wrap"><canvas id="preview" width="640" height="360"></canvas></div>
+            <video id="outVideo" controls playsinline style="display:none;width:100%;border-radius:12px;margin-top:12px;border:1px solid var(--line)"></video>
+            <div class="out-meta" id="outMeta" style="display:none"></div>
+            <a id="dlLink" class="btn btn-ghost btn-sm" style="display:none;margin-top:10px;width:100%">⬇ حمّل الملف</a>
+            <button id="shareBtn" class="btn btn-ghost btn-sm" style="display:none;margin-top:8px;width:100%">🔗 شارك الفيديو</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- STREAM ---- -->
+      <div class="tabpane" id="pane-stream" role="tabpanel">
+        <div class="demo-grid">
+          <div class="panel">
+            <h3>🔴 البث الحي (SSE)</h3>
+            <p class="hint">النص بيظهر وهو بيتكتب حرفاً بحرف من الموديل الحقيقي — مش دفعة واحدة في الآخر. لو مفيش مفتاح، البث بيشتغل محلياً بمحاكاة كتابة تدريجية.</p>
+            <div class="field">
+              <label for="stSubject">فكرة المشهد</label>
+              <input type="text" id="stSubject" placeholder="مثال: إعلان عن قهوة على النيل" value="إعلان عن قهوة على النيل">
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label for="stGenre">نوع الكوميديا</label>
+                <select id="stGenre"></select>
+              </div>
+              <div class="field">
+                <label for="stBeats">عدد الضربات <b id="stBeatsVal">5</b></label>
+                <input type="range" id="stBeats" min="3" max="8" value="5" step="1">
+              </div>
+            </div>
+            <div class="field">
+              <label for="stIdle">مهلة الصمت (ثانية) — تُعاد ضبطها مع كل chunk</label>
+              <input type="number" id="stIdle" min="5" max="120" value="20">
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-gold" id="stStart" style="flex:1 1 140px">▶ ابدأ البث</button>
+              <button class="btn btn-ghost" id="stStop" style="flex:0 0 auto" disabled>■ إيقاف التوليد</button>
+              <button class="btn btn-ghost" id="stAgain" style="flex:0 0 auto" disabled>↻ إعادة التوليد</button>
+            </div>
+            <div class="st-stats" id="stStats"></div>
+          </div>
+
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px">
+              <h3 style="margin:0">النص أثناء التوليد</h3>
+              <span class="st-badge" id="stBadge">جاهز</span>
+            </div>
+            <div class="st-out" id="stOut"><div class="empty">اضغط «ابدأ البث» — النص هيظهر هنا وهو بيتكتب.</div></div>
+            <button class="btn btn-ghost btn-sm" id="stFollow" style="display:none;margin-top:10px;width:100%">⬇ متابعة التمرير</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXAMPLES ================= -->
+<section id="examples">
+  <div class="sec-bg soft kb par" data-speed="0.05" aria-hidden="true">
+    <img src="assets/photos/processed/bg_modules.jpg" alt="" loading="lazy">
+  </div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">عشرة أمثلة جاهزة — اضغط وشوف</div>
+      <h2>مش لازم تبدأ من الصفر</h2>
+      <p>كل مثال بيملأ الاستوديو بمدخلات جاهزة ويولّد المشهد فوراً. اضغط «جرّب المثال» وهتلاقي نفسك في تبويب التوليد بالنتيجة.</p>
+    </div>
+    <div class="ex-grid" id="exGrid">
+      <article class="ex-card reveal" data-example="1" data-subject="إعلان عن قهوة على النيل" data-setting="كورنيش النيل" data-genre="deadpan" data-tone="مصري شعبي" data-beats="4">
+        <div class="ex-em">☕</div>
+        <h3>إعلان قهوة على النيل</h3>
+        <p>ساخر بلا تعبير — إعلان بيبيع القهوة وبينسى يقول السعر.</p>
+        <div class="ex-tags"><i>ساخر بلا تعبير</i><i>كورنيش النيل</i><i>4 ضربات</i></div>
+        <button class="btn btn-gold btn-sm ex-run">▶ جرّب المثال</button>
+      </article>
+      <article class="ex-card reveal" data-example="2" data-subject="اجتماع لا ينتهي في مكتب صغير" data-setting="مكتب صغير" data-genre="mockumentary" data-tone="فصحى ساخرة" data-beats="5">
+        <div class="ex-em">📋</div>
+        <h3>اجتماع لا ينتهي</h3>
+        <p>وثائقي كاذب — اجتماع لتحديد موعد الاجتماع القادم.</p>
+        <div class="ex-tags"><i>وثائقي كاذب</i><i>مكتب صغير</i><i>5 ضربات</i></div>
+        <button class="btn btn-gold btn-sm ex-run">▶ جرّب المثال</button>
+      </article>
+      <article class="ex-card reveal" data-example="3" data-subject="يوم في سوق الخضار" data-setting="سوق الخضار" data-genre="slapstick" data-tone="مصري شعبي" data-beats="4">
+        <div class="ex-em">🍅</div>
+        <h3>يوم في سوق الخضار</h3>
+        <p>غلطة جسدية — الطماطم بتقع والموازين بتتكلم.</p>
+        <div class="ex-tags"><i>غلطة جسدية</i><i>سوق الخضار</i><i>4 ضربات</i></div>
+        <button class="btn btn-gold btn-sm ex-run">▶ جرّب المثال</button>
+      </article>
+      <article class="ex-card reveal" data-example="4" data-subject="وثائقي كاذب عن القطط في الأسانسير" data-setting="أسانسير عمارة" data-genre="absurd" data-tone="فصحى ساخرة" data-beats="5">
+        <div class="ex-em">🐈</div>
+        <h3>قطط في الأسانسير</h3>
+        <p>عبثي — لجنة قطط بتقرر مصير العمارة كلها.</p>
+        <div class="ex-tags"><i>عبثي</i><i>أسانسير عمارة</i><i>5 ضربات</i></div>
+        <button class="btn btn-gold btn-sm ex-run">▶ جرّب المثال</button>
+      </article>
+      <article class="ex-card reveal" data-example="5" data-subject="ستاند أب عن الزحمة في القاهرة" data-setting="قهوة شعبية" data-genre="standup" data-tone="مصري شعبي" data-beats="6">
+        <div class="ex-em">🎤</div>
+        <h3>ستاند أب عن الزحمة</h3>
+        <p>ستاند أب — الزحمة مش مشكلة، المشكلة إنك بتحبها.</p>
+        <div class="ex-tags"><i>ستاند أب</i><i>قهوة شعبية</i><i>6 ضربات</i></div>
+        <button class="btn btn-gold btn-sm ex-run">▶ جرّب المثال</button>
+      </article>
+      <article class="ex-card reveal" data-example="6" data-subject="رعب كوميدي في الأسانسير" data-setting="أسانسير عمارة" data-genre="horror" data-tone="خليجي خفيف" data-beats="4">
+        <div class="ex-em">👻</div>
+        <h3>رعب كوميدي في الأسانسير</h3>
+        <p>كوميديا رعب — الشبح بيخاف من فاتورة الكهرباء.</p>
+        <div class="ex-tags"><i>كوميديا رعب</i><i>أسانسير عمارة</i><i>4 ضربات</i></div>
+        <button class="btn btn-gold btn-sm ex-run">▶ جرّب المثال</button>
+      </article>
+      <article class="ex-card reveal" data-example="7" data-subject="فرح في صالة أفراح والعرسان نسيوا بعض" data-setting="صالة أفراح" data-genre="romcom" data-tone="مصري شعبي" data-beats="5" data-ratio="16:9" data-secs="2" data-caption="فرح نسيوا فيه العرسان — كوميديا رومانسية">
+        <div class="ex-em">💘</div>
+        <h3>فرح نسيوا فيه العرسان</h3>
+        <p>كوميديا رومانسية — العروسة بتدور على العريس والعريس بيدور على المفاتيح.</p>
+        <div class="ex-tags"><i>كوميديا رومانسية</i><i>صالة أفراح</i><i>5 ضربات</i></div>
+        <button class="btn btn-gold btn-sm ex-run">▶ جرّب المثال</button>
+      </article>
+      <article class="ex-card reveal" data-example="8" data-subject="مكالمة شغل في الميكروباص" data-setting="ميكروباص" data-genre="observational" data-tone="مصري شعبي" data-beats="4" data-ratio="9:16" data-secs="2" data-caption="مكالمة شغل في الميكروباص — ملاحظة يومية">
+        <div class="ex-em">🚐</div>
+        <h3>مكالمة شغل في الميكروباص</h3>
+        <p>ملاحظة يومية — بيشرح للعميل إنه في «اجتماع مهم» وهو جنب الكلاكس.</p>
+        <div class="ex-tags"><i>ملاحظة يومية</i><i>ميكروباص</i><i>4 ضربات</i></div>
+        <button class="btn btn-gold btn-sm ex-run">▶ جرّب المثال</button>
+      </article>
+      <article class="ex-card reveal" data-example="9" data-subject="بارودي على فيلم أكشن في مغسلة سيارات" data-setting="مغسلة سيارات" data-genre="parody" data-tone="فصحى ساخرة" data-beats="5" data-ratio="16:9" data-secs="2.5" data-caption="بارودي أكشن في مغسلة سيارات">
+        <div class="ex-em">🎬</div>
+        <h3>بارودي أكشن في مغسلة</h3>
+        <p>بارودي — مطاردة سيارات ملحمية… على سرعة ٤ كيلومتر في الساعة.</p>
+        <div class="ex-tags"><i>بارودي</i><i>مغسلة سيارات</i><i>5 ضربات</i></div>
+        <button class="btn btn-gold btn-sm ex-run">▶ جرّب المثال</button>
+      </article>
+      <article class="ex-card reveal" data-example="10" data-subject="امتحان رياضيات في ثانوية والطالب بيحل بالبركة" data-setting="فصل دراسي" data-genre="sitcom" data-tone="مصري شعبي" data-beats="6" data-ratio="1:1" data-secs="2" data-caption="امتحان رياضيات — كوميديا مواقف">
+        <div class="ex-em">📐</div>
+        <h3>امتحان رياضيات بالبركة</h3>
+        <p>كوميديا مواقف — الطالب بيحل المعادلة بالدعاء والنتيجة بتطلع صح.</p>
+        <div class="ex-tags"><i>كوميديا مواقف</i><i>فصل دراسي</i><i>6 ضربات</i></div>
+        <button class="btn btn-gold btn-sm ex-run">▶ جرّب المثال</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ZIKO LAB ================= -->
+<section id="ziko">
+  <div class="sec-bg soft kb kb-rev par" data-speed="0.05" aria-hidden="true">
+    <img src="assets/photos/processed/bg_features.jpg" alt="" loading="lazy">
+  </div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">مختبر زيكو — محرك الكوميديا</div>
+      <h2>زيكو مش بيساعدك. زيكو بيعلّق.</h2>
+      <p>خمس أدوات بتولّد كوميديا حقيقية في لحظتها: نكات و punchlines، أسماء شخصيات، عناوين وبوسترات، مكتبة اقتباسات، وتحدي «ضحّك زيكو». كل ضغطة بتغيّر النتيجة — مفيش نتيجة مكررة.</p>
+    </div>
+
+    <div class="ziko-hero reveal">
+      <div class="ziko-face" id="zikoFace" role="img" aria-label="زيكو — محرك الكوميديا">
+        <span class="z-eye">👁️</span><span class="z-eye">👁️</span>
+        <span class="z-mouth"></span>
+      </div>
+      <div class="ziko-talk">
+        <div class="ziko-name">زيكو <small>ZIKO ENGINE v3</small></div>
+        <div class="ziko-bubble" id="zikoBubble">أنا زيكو. مش هساعدك. هسيبك تعملها بنفسك وأنا هعلّق.</div>
+        <div class="ziko-actions">
+          <button class="btn btn-gold btn-sm" id="surpriseBtn">🎲 فاجئني</button>
+          <button class="btn btn-ghost btn-sm" id="zikoTalkBtn">💬 خلّي زيكو يتكلم</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ziko-grid">
+      <!-- jokes -->
+      <article class="zcard reveal-s" data-delay="0">
+        <div class="zc-head"><span class="zc-ico">😂</span><h3>مولّد النكات</h3></div>
+        <p class="hint">Setup + Punchline بنوع كوميديا تختاره.</p>
+        <div class="field">
+          <label for="jokeGenre">نوع الكوميديا</label>
+          <select id="jokeGenre"></select>
+        </div>
+        <button class="btn btn-gold btn-sm zc-btn" id="jokeBtn">ولّد نكتة</button>
+        <div class="zc-out" id="jokeOut"><span class="zc-empty">اضغط «ولّد نكتة»</span></div>
+      </article>
+
+      <!-- names -->
+      <article class="zcard reveal-s" data-delay="70">
+        <div class="zc-head"><span class="zc-ico">🎭</span><h3>أسماء شخصيات</h3></div>
+        <p class="hint">اسم + لقب + علامة كوميدية + بصمة صوت + بذرة ثبات.</p>
+        <button class="btn btn-gold btn-sm zc-btn" id="nameBtn">ولّد شخصية</button>
+        <div class="zc-out" id="nameOut"><span class="zc-empty">اضغط «ولّد شخصية»</span></div>
+      </article>
+
+      <!-- titles -->
+      <article class="zcard reveal-s" data-delay="140">
+        <div class="zc-head"><span class="zc-ico">🎬</span><h3>عناوين وبوسترات</h3></div>
+        <p class="hint">عنوان + Tagline + تصنيف — جاهز لبوستر.</p>
+        <div class="field">
+          <label for="titleSubject">موضوع العمل</label>
+          <input type="text" id="titleSubject" placeholder="مثال: القهوة اللي بتبرد" value="القهوة اللي بتبرد">
+        </div>
+        <button class="btn btn-gold btn-sm zc-btn" id="titleBtn">ولّد عنوان</button>
+        <div class="zc-out" id="titleOut"><span class="zc-empty">اضغط «ولّد عنوان»</span></div>
+      </article>
+
+      <!-- quotes -->
+      <article class="zcard reveal-s" data-delay="210">
+        <div class="zc-head"><span class="zc-ico">💬</span><h3>مكتبة الاقتباسات</h3></div>
+        <p class="hint">20 اقتباساً عن صناعة الكوميديا — من زيكو نفسه.</p>
+        <button class="btn btn-gold btn-sm zc-btn" id="quoteBtn">اقتباس عشوائي</button>
+        <div class="zc-out quote-out" id="quoteOut"><span class="zc-empty">اضغط «اقتباس عشوائي»</span></div>
+      </article>
+
+      <!-- challenge -->
+      <article class="zcard zcard-wide reveal-s" data-delay="0">
+        <div class="zc-head"><span class="zc-ico">🏆</span><h3>تحدي «ضحّك زيكو»</h3></div>
+        <p class="hint">زيكو بيعرض عليك Setup — اختار الـPunchline الصح من 3 اختيارات. 5 جولات. لو ضحك، بتكسب.</p>
+        <div class="challenge" id="challenge">
+          <div class="ch-top">
+            <span class="ch-round">الجولة <b id="chRound">1</b> من 5</span>
+            <span class="ch-score">النقاط <b id="chScore">0</b> من 100</span>
+          </div>
+          <div class="ch-setup" id="chSetup">اضغط «ابدأ التحدي»</div>
+          <div class="ch-opts" id="chOpts"></div>
+          <div class="ch-fb" id="chFb"></div>
+          <div class="ch-actions">
+            <button class="btn btn-gold btn-sm" id="chStart">ابدأ التحدي</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODELS ================= -->
+<section id="models">
+  <div class="sec-bg soft kb kb-rev par" data-speed="0.05" aria-hidden="true">
+    <img src="assets/photos/processed/bg_features.jpg" alt="" loading="lazy">
+  </div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">خمسة نماذج كوميدية — كلها على نفس الطابور</div>
+      <h2>مش مولّد واحد. خمس طرق تفكير</h2>
+      <p>كل نموذج بياخد نفس المدخلات ويرجّع شكل مختلف تماماً. وكلهم بيمرّوا عبر نفس الطابور ونفس الـretry — يعني لو المزوّد اتعب، المهمة بتستنى مش بتضيع.</p>
+    </div>
+
+    <div class="mdl-grid" id="mdlGrid"></div>
+
+    <div class="set-grid">
+      <div class="set-card reveal-l">
+        <h3><span class="ico">🎛️</span> مدخلات النموذج</h3>
+        <p class="hint" style="margin-bottom:14px">نفس المدخلات بتتغذّى للنموذج الحقيقي (لو متصل) وللمولّد المحلي (لو Demo).</p>
+
+        <div class="set-field">
+          <label for="mdlSubject">فكرة المشهد <span class="req">*</span></label>
+          <input type="text" id="mdlSubject" placeholder="مثال: واحد بيحاول يقنع مديره إنه اشتغل من البيت" value="واحد بيحاول يقنع مديره إنه اشتغل من البيت">
+        </div>
+
+        <div class="set-row">
+          <div class="set-field">
+            <label for="mdlGenre">نوع الكوميديا</label>
+            <select id="mdlGenre"></select>
+          </div>
+          <div class="set-field">
+            <label for="mdlSetting">المكان</label>
+            <select id="mdlSetting"></select>
+          </div>
+        </div>
+
+        <div class="set-row">
+          <div class="set-field">
+            <label for="mdlCast">عدد الشخصيات</label>
+            <select id="mdlCast">
+              <option value="2">2 شخصيات</option>
+              <option value="3" selected>3 شخصيات</option>
+              <option value="4">4 شخصيات</option>
+              <option value="5">5 شخصيات</option>
+            </select>
+          </div>
+          <div class="set-field">
+            <label for="mdlBeats">عدد الضربات</label>
+            <select id="mdlBeats">
+              <option value="4">4 ضربات</option>
+              <option value="5" selected>5 ضربات</option>
+              <option value="6">6 ضربات</option>
+              <option value="7">7 ضربات</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-gold" id="mdlRun" style="width:100%;margin-top:6px">◆ شغّل النموذج</button>
+        <p class="set-hint" style="margin-top:10px">المهمة بتتحوّل لطابور — تقدر تلغيها أو تعيدها من لوحة الطابور تحت.</p>
+      </div>
+
+      <div class="set-card reveal-r">
+        <h3><span class="ico">📤</span> المخرجات</h3>
+        <div class="mdl-out" id="mdlOut">
+          <div class="mo-empty">اختار نموذج من فوق، اكتب فكرتك، واضغط «شغّل النموذج».</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SETTINGS & CONNECTION ================= -->
+<section id="settings">
+  <div class="sec-bg kb par" data-speed="0.06" aria-hidden="true">
+    <img src="assets/photos/processed/bg_solutions.jpg" alt="" loading="lazy">
+  </div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">الإعدادات والاتصال — لوحة التحكم</div>
+      <h2>اربط نموذجك الحقيقي في دقيقة</h2>
+      <p>المفتاح بيتحفظ في <b>localStorage</b> على جهازك فقط — مش مكتوب في الكود ومش بيتبعت لأي سيرفر غير مزوّدك. لو مفيش مفتاح، الموقع بيشتغل في وضع Demo تلقائياً وبيقولك بالظبط إيه الناقص.</p>
+    </div>
+
+    <div class="set-grid">
+      <!-- connection -->
+      <div class="set-card reveal-l">
+        <h3><span class="ico">🔌</span> الاتصال بالمزوّد</h3>
+
+        <div class="conn-banner" id="connBanner">
+          <div class="cb-ico">🎭</div>
+          <div>
+            <div class="cb-t">وضع <b>Demo</b></div>
+            <div class="cb-s">ضيف مفتاح API تحت لتشغيل النموذج الحقيقي</div>
+          </div>
+        </div>
+
+        <div class="set-field">
+          <label for="setProvider">المزوّد / الصيغة</label>
+          <select id="setProvider">
+            <option value="openai">OpenAI-compatible (chat/completions)</option>
+            <option value="anthropic">Anthropic Messages</option>
+            <option value="gemini">Google Gemini</option>
+          </select>
+          <div class="set-hint" id="provNote"></div>
+        </div>
+
+        <div class="set-field">
+          <label for="setEndpoint">الـEndpoint</label>
+          <input type="text" id="setEndpoint" dir="ltr" placeholder="https://api.openai.com/v1">
+          <div class="set-hint">غيّره لو بتستخدم OpenRouter / Groq / DeepSeek / Ollama / LM Studio.</div>
+        </div>
+
+        <div class="set-field">
+          <label for="setFallbackEnabled" style="display:flex;align-items:center;gap:8px;cursor:pointer">
+            <input type="checkbox" id="setFallbackEnabled" style="width:auto;margin:0">
+            <span>فعّل مزوّداً بديلاً (اختياري)</span>
+          </label>
+          <div class="set-hint">مقفول افتراضياً. لو فعّلته، الطلب بيتحوّل للمزوّد البديل لما الأساسي يفشل فشلاً قابلاً لإعادة المحاولة.</div>
+        </div>
+
+        <div class="set-field">
+          <label for="setFallbackProvider">صيغة المزوّد البديل</label>
+          <select id="setFallbackProvider">
+            <option value="">— نفس صيغة المزوّد الأساسي —</option>
+            <option value="openai">OpenAI-compatible (chat/completions)</option>
+            <option value="anthropic">Anthropic Messages</option>
+            <option value="gemini">Google Gemini</option>
+          </select>
+        </div>
+
+        <div class="set-field">
+          <label for="setFallback">Endpoint بديل</label>
+          <input type="text" id="setFallback" dir="ltr" placeholder="https://openrouter.ai/api/v1">
+        </div>
+
+        <div class="set-field">
+          <label for="setFallbackKey">مفتاح المزوّد البديل</label>
+          <input type="password" id="setFallbackKey" dir="ltr" placeholder="مفتاح خاص بالمزوّد البديل" autocomplete="off">
+          <div class="set-hint" id="fbNote">مفتاح المزوّد الأساسي مش بيتبعت لعنوان على دومين تاني. لو العنوان البديل على دومين مختلف، لازم مفتاح خاص بيه.</div>
+        </div>
+
+        <div class="set-field">
+          <label for="setFallbackModel">موديل المزوّد البديل (اختياري)</label>
+          <input type="text" id="setFallbackModel" dir="ltr" placeholder="مثال: llama-3.3-70b-versatile">
+        </div>
+
+        <div class="set-field">
+          <label for="setKey">مفتاح API <span class="req">*</span></label>
+          <input type="password" id="setKey" dir="ltr" placeholder="sk-..." autocomplete="off">
+          <div class="set-hint">بيتحفظ محلياً على جهازك فقط. مفيش مفتاح مكتوب داخل كود الموقع.</div>
+        </div>
+
+        <div class="set-row">
+          <div class="set-field">
+            <label for="setTimeout">المهلة (ثانية)</label>
+            <input type="number" id="setTimeout" min="5" max="180" value="45">
+          </div>
+          <div class="set-field">
+            <label for="setMaxTokens">أقصى Tokens</label>
+            <input type="number" id="setMaxTokens" min="64" max="8000" value="1400">
+          </div>
+        </div>
+
+        <div class="set-field">
+          <label for="setTemp">الحرارة (Temperature) — 0 دقيق، 2 عشوائي</label>
+          <input type="number" id="setTemp" min="0" max="2" step="0.05" value="0.95">
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+          <button class="btn btn-gold btn-sm" id="setSave" style="flex:1 1 120px">💾 احفظ</button>
+          <button class="btn btn-ghost btn-sm" id="setTest" style="flex:1 1 120px">⚡ اختبر الاتصال</button>
+          <button class="btn btn-ghost btn-sm" id="setClear" style="flex:0 0 auto">مسح</button>
+        </div>
+
+        <div class="test-out" id="testOut"></div>
+      </div>
+
+      <!-- video provider -->
+      <div class="set-card reveal-l" id="videoProviderCard">
+        <h3><span class="ico">🎬</span> مزوّد الفيديو (اختياري)</h3>
+        <div class="conn-banner" id="videoBanner">
+          <div class="cb-ico">🎞️</div>
+          <div>
+            <div class="cb-t">التصدير المحلي <b>شغّال</b></div>
+            <div class="cb-s">الفيديو بيترسم على Canvas وبيتسجّل WebM على جهازك — من غير أي مفتاح.</div>
+          </div>
+        </div>
+        <p class="hint" style="margin:10px 0">لو عايز فيديو AI حقيقي (مش رسم محلي)، ضيف مفتاح مزوّد فيديو. المفتاح بيتحفظ محلياً على جهازك فقط.</p>
+        <div class="set-field">
+          <label for="setVideoProvider">مزوّد الفيديو</label>
+          <select id="setVideoProvider">
+            <option value="">— بدون (تصدير محلي فقط) —</option>
+            <option value="replicate">Replicate</option>
+            <option value="runway">Runway</option>
+            <option value="luma">Luma</option>
+            <option value="fal">fal.ai</option>
+          </select>
+        </div>
+        <div class="set-field">
+          <label for="setVideoKey">مفتاح مزوّد الفيديو</label>
+          <input type="password" id="setVideoKey" dir="ltr" placeholder="r8_... / key-..." autocomplete="off">
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+          <button class="btn btn-gold btn-sm" id="setVideoSave" style="flex:1 1 120px">💾 احفظ</button>
+          <button class="btn btn-ghost btn-sm" id="setVideoClear" style="flex:0 0 auto">مسح</button>
+        </div>
+        <div class="test-out" id="videoTestOut"></div>
+      </div>
+
+      <!-- models + queue -->
+      <div>
+        <div class="set-card reveal-r" style="margin-bottom:16px">
+          <h3><span class="ico">🧠</span> الموديل</h3>
+          <p class="hint" style="margin-bottom:10px">كل موديل له سرعة وتكلفة مختلفة — اختر حسب حاجتك.</p>
+          <div class="model-list" id="modelList"></div>
+        </div>
+
+        <div class="set-card reveal-r">
+          <h3><span class="ico">📋</span> لوحة الطابور الحيّة</h3>
+          <div class="q-cfg">
+            <label>التزامن <input type="number" id="qConc" min="1" max="6" value="2"></label>
+            <button class="q-btn" id="qClear">مسح المنتهية</button>
+          </div>
+          <div class="q-counts" id="qCounts"></div>
+          <div class="q-counts" id="qUsage"></div>
+          <div class="q-list" id="qList" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- db explorer -->
+    <div class="set-card reveal" style="margin-top:20px">
+      <h3><span class="ico">🗄️</span> قاعدة بيانات زيكو — قابلة للبحث</h3>
+      <p class="hint" style="margin-bottom:12px">كل قوالب الكوميديا في مكان واحد: أنواع، مواقف، أماكن، أزياء، مهن، لهجات، أمثال، أسماء، ألقاب، لقطات، مؤثرات، نكات، punchlines، عناوين، اقتباسات.</p>
+      <div class="db-stats" id="dbStats"></div>
+      <div class="db-search">
+        <input type="text" id="dbSearch" placeholder="ابحث في القاعدة… (مثال: قهوة، ساخر، لقطة)">
+        <select id="dbCat"></select>
+      </div>
+      <div class="db-results" id="dbResults"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOLUTIONS ================= -->
+<section id="solutions">
+  <div class="sec-bg kb par" data-speed="0.06" aria-hidden="true">
+    <img src="assets/photos/processed/bg_solutions.jpg" alt="" loading="lazy">
+  </div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">القسم اللي بيمنع التوقف</div>
+      <h2>ليه مش بيتوقف؟</h2>
+      <p>«حصل خطأ بسيط، جرّب تاني» مش رسالة خطأ — دي اعتراف إن النظام مش عارف إيه اللي حصل. في MrNetwork كل فشل له <b>اسم</b> و<b>سبب</b> و<b>إجراء</b>، وكل طلب طويل بيتحوّل لمهمة في طابور بدل ما يعلّق الشاشة.</p>
+    </div>
+
+    <div class="sim">
+      <div class="panel">
+        <h3>محاكاة المقارنة</h3>
+        <p class="hint">نفس السيناريو على الطريقتين — شوف الفرق في السجل.</p>
+        <div class="switch-row">
+          <button class="seg on" id="segBad">بدون حماية</button>
+          <button class="seg" id="segGood">بمنظومة MrNetwork</button>
+          <button class="seg" id="rerun">↻ أعد التشغيل</button>
+        </div>
+        <div class="log" id="log"></div>
+        <div id="simResult"></div>
+      </div>
+
+      <div>
+        <div class="mech">
+          <div class="mech-item"><div class="num">01</div><div><h4>مهلة زمنية + إلغاء</h4><p>كل استدعاء له سقف: 45 ثانية للمحادثة، 120 للوسائط. لو تعدّاه، نلغيه ونقول السبب — بدل انتظار مفتوح.</p></div></div>
+          <div class="mech-item"><div class="num">02</div><div><h4>إعادة محاولة أسّية</h4><p>1s → 3s → 9s مع ارتجاج عشوائي. لا نعيد المحاولة عند خطأ حصة أو إدخال — لأن التكرار بيسوأ.</p></div></div>
+          <div class="mech-item"><div class="num">03</div><div><h4>تصنيف الخطأ قبل عرضه</h4><p>ستة أنواع: مهلة، ضغط، حصة، مزوّد، شبكة، غير متوقع. كل نوع له رسالة وإجراء مختلف.</p></div></div>
+          <div class="mech-item"><div class="num">04</div><div><h4>طابور مهام غير متزامن</h4><p>الفيديو بيبقى <span class="mono">queued</span> ويرجع فوراً برقم مهمة. تقفل التطبيق وتفتحه تلاقي النتيجة.</p></div></div>
+          <div class="mech-item"><div class="num">05</div><div><h4>قاطع دائرة + مزوّد بديل</h4><p>3 إخفاقات متتالية = توقف 60 ثانية بدل ما نضرب مزوّداً واقعاً. ولو ضفت <b>Endpoint بديل</b> في الإعدادات، الطلب بيتحوّل ليه تلقائياً.</p></div></div>
+          <div class="mech-item"><div class="num">06</div><div><h4>عدّاد استخدام + بث الرد</h4><p>عدّاد ظاهر للطلبات والنجاح والفشل والـtokens في لوحة الطابور، وأول حرف يظهر خلال أقل من ثانية. رصيد المزوّد المتبقي مش متاح من الـAPI، فبنعرض استخدامك الفعلي مش رقم مخترع.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="sec-bg soft kb par" data-speed="0.05" aria-hidden="true">
+    <img src="assets/photos/processed/bg_about.jpg" alt="" loading="lazy">
+  </div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">عن الاستوديو</div>
+      <h2>مين ورا MrNetwork</h2>
+      <p>منصة عربية بالكامل، مبنية على قناعة إن الكوميديا هندسة توقيت — مش مجرد نص مضحك.</p>
+    </div>
+    <div class="about">
+      <div class="about-card reveal-l">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px">
+          <img class="about-av" src="assets/photos/processed/avatar_about.png" alt="المهندس أحمد حمدي">
+          <div>
+            <h3 style="margin:0">المهندس أحمد حمدي</h3>
+            <div class="role">مصمم ومطوّر ومنفّذ المنصة</div>
+          </div>
+        </div>
+        <p>تصميم وتطوير وتنفيذ المنصة بالكامل: الواجهة، نظام المشاهد، الستوري بورد، محرك الإيقاع، مولّد المؤثرات الصوتية، ومحرك التصدير. كل حاجة مبنية يدوياً وبمعايير أداء صارمة.</p>
+        <p>الهدف من MrNetwork: إن صانع المحتوى العربي يقدر يطلع مشهد كوميدي بجودة سينمائية من موبايله، من غير فريق ولا ميزانية.</p>
+        <div class="dev-badges">
+          <span>9 وحدات إنتاج</span><span>6 ابتكارات</span><span>RTL أولاً</span><span>متجاوب كلياً</span>
+        </div>
+      </div>
+
+      <div class="panel reveal-r">
+        <h3 style="margin-bottom:4px">تواصل مباشر</h3>
+        <p class="hint">كل الروابط دي شغّالة فعلاً — اتصال، واتساب، وبريد.</p>
+        <div class="contact-list">
+          <a href="tel:+201008013940"><span class="ci">📞</span><span>اتصال — 01008013940<span>اضغط للاتصال المباشر</span></span></a>
+          <a href="tel:+201274011228"><span class="ci">📱</span><span>اتصال — 01274011228<span>خط ثانٍ</span></span></a>
+          <a href="https://wa.me/201008013940" target="_blank" rel="noopener"><span class="ci">💬</span><span>واتساب — 01008013940<span>يفتح محادثة واتساب فوراً</span></span></a>
+          <a href="https://wa.me/201274011228" target="_blank" rel="noopener"><span class="ci">💬</span><span>واتساب — 01274011228<span>يفتح محادثة واتساب فوراً</span></span></a>
+          <a href="mailto:divelangel2@gmail.com"><span class="ci">✉️</span><span>البريد الإلكتروني<span>divelangel2@gmail.com</span></span></a>
+          <button type="button" class="contact-list-btn cm-entry" data-cm-open><span class="ci">✍️</span><span>ابعت رسالة من الموقع<span>نموذج تواصل — تصل على البريد مباشرة</span></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="margin-bottom:12px">
+          <span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5l16 7-16 7z" fill="#08090B"/></svg></span>
+          <span><b>MrNetwork</b><small>CINEMATIC COMEDY</small></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <img src="assets/photos/processed/avatar_footer.png" alt="المهندس أحمد حمدي" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex:none">
+          <div style="font-size:12.5px;line-height:1.5">
+            <b style="display:block;color:var(--cream);font-size:13.5px">المهندس أحمد حمدي</b>
+            <span style="color:var(--gold)">تصميم وتطوير وتنفيذ</span>
+          </div>
+        </div>
+        <p style="font-size:13.5px;max-width:320px">استوديو عربي لإنتاج مشاهد كوميدية سينمائية — من الفكرة للتصدير، بإيقاع محسوب وشخصيات ثابتة.</p>
+      </div>
+      <div>
+        <h4>الأدوات</h4>
+        <a href="#studio" data-goto="scene">مولّد المشاهد</a>
+        <a href="#studio" data-goto="board">Storyboard</a>
+        <a href="#studio" data-goto="chars">الشخصيات</a>
+        <a href="#studio" data-goto="rhythm">الإيقاع الكوميدي</a>
+        <a href="#studio" data-goto="export">التصدير</a>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <a href="tel:+201008013940">اتصال · 01008013940</a>
+        <a href="tel:+201274011228">اتصال · 01274011228</a>
+        <a href="https://wa.me/201008013940" target="_blank" rel="noopener">واتساب · 01008013940</a>
+        <a href="https://wa.me/201274011228" target="_blank" rel="noopener">واتساب · 01274011228</a>
+        <a href="mailto:divelangel2@gmail.com">divelangel2@gmail.com</a>
+        <button type="button" class="foot-cm-btn" data-cm-open>✍️ ابعت رسالة من الموقع</button>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>تصميم وتطوير وتنفيذ <b>المهندس أحمد حمدي</b> — © <span id="year">2026</span> MrNetwork Studio</span>
+      <span>01008013940 · 01274011228 · <a href="mailto:divelangel2@gmail.com">divelangel2@gmail.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= DEVELOPER MODAL ================= -->
+<div class="dev-modal" id="devModal" role="dialog" aria-modal="true" aria-label="بطاقة المطوّر">
+  <div class="dev-card">
+    <button class="dc-close" data-dev-close aria-label="إغلاق">✕</button>
+    <div class="dc-top">
+      <img src="assets/photos/processed/bg_about.jpg" alt="" aria-hidden="true">
+    </div>
+    <img class="dc-av" src="assets/photos/processed/avatar_main.png" alt="المهندس أحمد حمدي">
+    <div class="dc-body">
+      <h3>المهندس أحمد حمدي</h3>
+      <div class="dc-role">تصميم وتطوير وتنفيذ MrNetwork Studio</div>
+      <p>بنى المنصة بالكامل: الواجهة، محرك المشاهد، الستوري بورد، محرك الإيقاع، مولّد المؤثرات الصوتية، ومحرك التصدير — كل حاجة يدوياً وبمعايير أداء صارمة.</p>
+      <div class="dc-links">
+        <a href="tel:+201008013940"><i>📞</i> اتصال — 01008013940</a>
+        <a href="tel:+201274011228"><i>📱</i> اتصال — 01274011228</a>
+        <a href="https://wa.me/201008013940" target="_blank" rel="noopener"><i>💬</i> واتساب — 01008013940</a>
+        <a href="https://wa.me/201274011228" target="_blank" rel="noopener"><i>💬</i> واتساب — 01274011228</a>
+        <a href="mailto:divelangel2@gmail.com"><i>✉️</i> divelangel2@gmail.com</a>
+      </div>
+      <button type="button" class="btn btn-gold cm-open-btn" data-cm-open>
+        <i>✍️</i> ابعت رسالة مباشرة من هنا
+      </button>
+      <div class="cm-note" style="margin-top:8px">توصلك على بريد المطوّر فوراً — بدون ما تفتح برنامج بريد.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CONTACT MODAL ================= -->
+<div class="dev-modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+  <div class="cm-card">
+    <button type="button" class="cm-close" data-cm-close aria-label="إغلاق نموذج التواصل">✕</button>
+
+    <div class="cm-head">
+      <div class="cm-head-bg" aria-hidden="true">
+        <img src="assets/photos/processed/bg_about.jpg" alt="" loading="lazy">
+      </div>
+      <div class="cm-head-inner">
+        <img class="cm-head-av" src="assets/photos/processed/avatar_main.png" alt="المهندس أحمد حمدي">
+        <div>
+          <h3 id="cmTitle">تواصل مع المهندس أحمد حمدي</h3>
+          <div class="cm-sub"><span class="dot"></span> رسالتك تصل على البريد مباشرة</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cm-body">
+      <p class="cm-intro">اكتب تفاصيل طلبك — استفسار، مشروع جديد، أو دعم فني. بنرد على بريدك في أقرب وقت.</p>
+
+      <div class="cm-status" id="cmStatus" role="status" aria-live="polite"></div>
+
+      <div class="cm-done" id="cmDone" role="status" aria-live="polite">
+        <div class="cm-check">✓</div>
+        <h4>وصلت رسالتك</h4>
+        <p>شكراً <b class="cm-done-name"></b> — رسالتك اتبعتت على بريد المطوّر، وهيرد عليك على البريد اللي كتبته.</p>
+        <button type="button" class="cm-again">إرسال رسالة أخرى</button>
+      </div>
+
+      <form id="cmForm" novalidate autocomplete="on">
+        <div id="cmFields">
+
+          <!-- honeypot: مخفي عن المستخدم — لو اتملأ يبقى بوت -->
+          <div class="cm-hp" aria-hidden="true">
+            <label for="cmHp">اترك هذا الحقل فاضي</label>
+            <input type="text" id="cmHp" name="cm_hp_website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="cm-field cm-f-1">
+            <label for="cmName">الاسم <span class="req">*</span></label>
+            <input type="text" id="cmName" name="name" placeholder="اسمك الكامل" autocomplete="name" maxlength="80" required>
+            <div class="cm-err" role="alert"></div>
+          </div>
+
+          <div class="cm-field cm-f-2">
+            <label for="cmEmail">البريد الإلكتروني <span class="req">*</span></label>
+            <input type="email" id="cmEmail" name="email" placeholder="name@example.com" autocomplete="email" dir="ltr" style="text-align:start" maxlength="120" required>
+            <div class="cm-err" role="alert"></div>
+          </div>
+
+          <div class="cm-field cm-f-3">
+            <label for="cmPhone">رقم الهاتف <span class="opt">اختياري</span></label>
+            <input type="tel" id="cmPhone" name="phone" placeholder="01xxxxxxxxx" autocomplete="tel" dir="ltr" style="text-align:start" maxlength="20">
+            <div class="cm-err" role="alert"></div>
+          </div>
+
+          <div class="cm-field cm-f-4">
+            <label for="cmType">نوع الطلب <span class="req">*</span></label>
+            <select id="cmType" name="type" required>
+              <option value="">— اختر نوع الطلب —</option>
+              <option value="استفسار">استفسار</option>
+              <option value="مشروع جديد">مشروع</option>
+              <option value="دعم فني">دعم فني</option>
+            </select>
+            <div class="cm-err" role="alert"></div>
+          </div>
+
+          <div class="cm-field cm-f-5">
+            <label for="cmMessage">نص الرسالة <span class="req">*</span></label>
+            <textarea id="cmMessage" name="message" placeholder="اكتب تفاصيل طلبك هنا — كل ما كانت أوضح كان الرد أسرع…" maxlength="1500" required></textarea>
+            <div class="cm-count low" id="cmCount">0 / 10 حرف كحد أدنى</div>
+            <div class="cm-err" role="alert"></div>
+          </div>
+
+          <div class="cm-actions">
+            <button type="submit" class="btn btn-gold cm-submit" id="cmSubmit">
+              <span class="cm-spin" aria-hidden="true"></span>
+              <span class="cm-submit-label">إرسال الرسالة</span>
+            </button>
+            <button type="button" class="cm-mail-btn" data-cm-mail>
+              <i>✉️</i> إرسال عبر البريد (mailto) — يعمل دائماً
+            </button>
+            <div class="cm-note">الإرسال الآمن عبر خدمة FormSubmit — بدون تسجيل وبدون كلمة سر.</div>
+          </div>
+        </div>
+      </form>
+
+      <div class="cm-quick">
+        <a href="tel:+201008013940">📞 01008013940</a>
+        <a href="tel:+201274011228">📱 01274011228</a>
+        <a href="https://wa.me/201008013940" target="_blank" rel="noopener">💬 واتساب</a>
+        <a href="mailto:divelangel2@gmail.com">✉️ البريد</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة">
+  <button class="lb-close" data-lb-close aria-label="إغلاق">✕</button>
+  <img alt="">
+</div>
+
+<script src="assets/ziko-db.js"></script>
+<script src="assets/comedy.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/queue.js"></script>
+<script src="assets/models.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/cinematic.js"></script>
+<script src="assets/ziko.js"></script>
+<script src="assets/contact.js"></script>
+<script src="assets/api-ui.js"></script>
+<script src="assets/stream.js"></script>
+<script src="assets/video-provider.js"></script>
+<script src="assets/export.js"></script>
+<script src="assets/examples.js"></script>
+</body>
+</html>

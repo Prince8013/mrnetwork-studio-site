@@ -1,0 +1,289 @@
+/* ============ MrNetwork Studio v3 — contact form layer ============ */
+/* نموذج تواصل سينمائي — RTL · متجاوب · حالات واضحة */
+
+/* ---------- entry buttons ---------- */
+.cm-open-btn{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;margin-top:12px;padding:12px 18px;
+}
+.cm-open-btn i{font-style:normal;font-size:16px}
+
+.contact-list .contact-list-btn.cm-entry{
+  border:1px solid rgba(227,167,63,.38)!important;
+  background:linear-gradient(135deg,rgba(227,167,63,.14),rgba(227,167,63,.03))!important;
+  cursor:pointer;width:100%;font-family:inherit;text-align:start;
+}
+.contact-list .cm-entry:hover{border-color:var(--gold)!important;transform:translateX(-4px)}
+
+.foot-cm-btn{
+  background:none;border:0;padding:0;margin:0;font-family:inherit;font-size:inherit;
+  color:var(--gold);cursor:pointer;text-align:start;line-height:1.85;
+}
+.foot-cm-btn:hover{text-decoration:underline}
+
+/* ---------- modal shell (reuses .dev-modal backdrop) ---------- */
+#contactModal{z-index:340}
+
+.cm-card{
+  width:min(620px,100%);
+  background:linear-gradient(170deg,var(--ink-3),var(--ink-2) 62%,#0A0C10);
+  border:1px solid var(--line-2);border-radius:20px;position:relative;
+  box-shadow:0 44px 100px -34px #000,0 0 0 1px rgba(227,167,63,.06) inset;
+  max-height:calc(100vh - 36px);overflow-y:auto;overscroll-behavior:contain;
+  animation:cmIn .42s cubic-bezier(.2,.8,.3,1);
+  opacity:0;transform:translateY(26px) scale(.97);
+}
+#contactModal.open .cm-card{opacity:1;transform:none;transition:opacity .38s ease,transform .45s cubic-bezier(.2,.8,.3,1)}
+@keyframes cmIn{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+
+.cm-card::-webkit-scrollbar{width:8px}
+.cm-card::-webkit-scrollbar-track{background:transparent}
+.cm-card::-webkit-scrollbar-thumb{background:rgba(227,167,63,.35);border-radius:99px}
+
+/* ---------- header strip ---------- */
+.cm-head{
+  position:relative;overflow:hidden;padding:24px 26px 20px;
+  border-bottom:1px solid var(--line);
+}
+.cm-head-bg{
+  position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+}
+.cm-head-bg img{
+  width:100%;height:100%;object-fit:cover;object-position:50% 34%;
+  opacity:.30;filter:contrast(1.08) saturate(.9);
+  animation:cmKen 30s ease-in-out infinite alternate;
+}
+@keyframes cmKen{0%{transform:scale(1.06)}100%{transform:scale(1.16) translate3d(-1.6%,-1.2%,0)}}
+.cm-head-bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,9,11,.52),rgba(20,23,29,.94) 78%,var(--ink-3));
+}
+.cm-head-inner{position:relative;z-index:2;display:flex;align-items:center;gap:15px}
+.cm-head-av{
+  width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;
+  border:2.5px solid var(--gold);
+  box-shadow:0 10px 26px -10px rgba(227,167,63,.75),0 0 0 6px rgba(227,167,63,.07);
+}
+.cm-head h3{font-size:20px;margin:0 0 3px;line-height:1.25}
+.cm-head .cm-sub{
+  font-size:12.5px;color:var(--gold);font-weight:700;letter-spacing:.03em;
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+}
+.cm-head .cm-sub .dot{width:5px;height:5px;border-radius:50%;background:var(--jade);display:inline-block;animation:pulse 1.9s infinite}
+
+.cm-close{
+  position:absolute;top:14px;inset-inline-end:14px;z-index:6;
+  width:36px;height:36px;border-radius:50%;cursor:pointer;
+  background:rgba(8,9,11,.78);backdrop-filter:blur(6px);
+  border:1px solid var(--line-2);color:var(--cream);
+  font-size:17px;line-height:1;display:grid;place-items:center;transition:.2s;
+  font-family:inherit;
+}
+.cm-close:hover{background:var(--red);border-color:var(--red);transform:rotate(90deg)}
+
+/* ---------- body ---------- */
+.cm-body{padding:22px 26px 26px}
+
+.cm-intro{
+  font-size:13px;color:var(--cream-dim);line-height:1.8;
+  background:rgba(243,236,224,.035);border:1px solid var(--line);
+  border-inline-start:3px solid var(--gold);
+  border-radius:10px;padding:11px 14px;margin-bottom:20px;
+}
+
+/* reveal: each field slides in */
+.cm-field{
+  margin-bottom:15px;
+}
+/* حركة الظهور تُشغَّل فقط عند فتح النافذة — لا قبلها */
+#contactModal.open .cm-field{
+  opacity:0;transform:translateY(14px);
+  animation:cmFieldIn .5s cubic-bezier(.22,.7,.3,1) forwards;
+}
+@keyframes cmFieldIn{to{opacity:1;transform:none}}
+#contactModal.open .cm-f-1{animation-delay:.06s}
+#contactModal.open .cm-f-2{animation-delay:.11s}
+#contactModal.open .cm-f-3{animation-delay:.16s}
+#contactModal.open .cm-f-4{animation-delay:.21s}
+#contactModal.open .cm-f-5{animation-delay:.26s}
+
+.cm-field label{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:12.5px;font-weight:700;color:var(--cream-dim);
+  margin-bottom:7px;letter-spacing:.02em;
+}
+.cm-field label .req{color:var(--red);font-size:13px;line-height:1}
+.cm-field label .opt{
+  font-size:10.5px;color:var(--muted);font-weight:600;
+  border:1px solid var(--line);border-radius:99px;padding:1px 8px;
+}
+
+.cm-field input[type=text],
+.cm-field input[type=email],
+.cm-field input[type=tel],
+.cm-field select,
+.cm-field textarea{
+  width:100%;background:#090B0F;border:1px solid var(--line);border-radius:10px;
+  color:var(--cream);font-family:inherit;font-size:14.5px;
+  padding:11px 13px;transition:border-color .18s,box-shadow .18s,background .18s;
+  outline:none;
+}
+.cm-field input::placeholder,.cm-field textarea::placeholder{color:#55595F;font-size:13.5px}
+.cm-field input:focus,.cm-field select:focus,.cm-field textarea:focus{
+  border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft);background:#0B0E12;
+}
+.cm-field textarea{resize:vertical;min-height:104px;line-height:1.75}
+.cm-field select{
+  appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23E3A73F' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 13px center;padding-left:34px;
+}
+
+/* invalid */
+.cm-field.bad input,.cm-field.bad select,.cm-field.bad textarea{
+  border-color:var(--red);box-shadow:0 0 0 3px rgba(210,65,47,.13);
+}
+.cm-field.ok input,.cm-field.ok select,.cm-field.ok textarea{border-color:rgba(63,158,134,.55)}
+
+.cm-err{
+  display:none;align-items:center;gap:5px;
+  font-size:11.5px;color:#F08A7A;font-weight:600;
+  margin-top:5px;line-height:1.5;
+}
+.cm-field.bad .cm-err{display:flex;animation:cmShake .32s ease}
+@keyframes cmShake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-4px)}
+  75%{transform:translateX(4px)}
+}
+
+.cm-count{
+  font-size:11px;color:var(--muted);font-family:"IBM Plex Mono",monospace;
+  text-align:end;margin-top:4px;
+}
+.cm-count.low{color:#F08A7A}
+
+/* honeypot — off-screen, never focusable */
+.cm-hp{
+  position:absolute!important;left:-9999px!important;top:auto!important;
+  width:1px!important;height:1px!important;overflow:hidden!important;
+  opacity:0!important;pointer-events:none!important;
+}
+
+/* ---------- submit row ---------- */
+.cm-actions{display:grid;gap:10px;margin-top:6px}
+
+.cm-submit{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;padding:13px 20px;font-size:15px;
+  position:relative;overflow:hidden;
+}
+.cm-submit .cm-spin{
+  width:15px;height:15px;border-radius:50%;flex:none;display:none;
+  border:2px solid rgba(20,16,5,.28);border-top-color:#141005;
+  animation:cmSpin .7s linear infinite;
+}
+.cm-submit.loading .cm-spin{display:block}
+.cm-submit.loading{cursor:progress}
+@keyframes cmSpin{to{transform:rotate(360deg)}}
+
+.cm-mail-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:11px 18px;font-size:13.5px;
+  background:transparent;border:1px dashed rgba(227,167,63,.45);
+  color:var(--gold);border-radius:12px;font-family:inherit;font-weight:700;
+  cursor:pointer;transition:.2s;
+}
+.cm-mail-btn:hover{
+  background:rgba(227,167,63,.1);border-style:solid;
+  border-color:var(--gold);transform:translateY(-1px);
+}
+.cm-mail-btn i{font-style:normal}
+
+.cm-note{
+  font-size:11px;color:var(--muted);line-height:1.65;text-align:center;
+  margin-top:6px;
+}
+
+/* ---------- status ---------- */
+.cm-status{
+  display:none;border-radius:12px;padding:13px 15px;margin-bottom:16px;
+  font-size:13px;line-height:1.7;align-items:flex-start;gap:10px;
+}
+.cm-status.show{display:flex;animation:cmStatusIn .34s cubic-bezier(.2,.8,.3,1)}
+@keyframes cmStatusIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.cm-status .ic{font-size:16px;line-height:1.4;flex:none}
+.cm-status b{display:block;margin-bottom:2px;font-size:13.5px}
+
+.cm-status.sending{background:rgba(227,167,63,.1);border:1px solid rgba(227,167,63,.35);color:#F0C77E}
+.cm-status.success{background:rgba(63,158,134,.13);border:1px solid rgba(63,158,134,.5);color:#8FE0C4}
+.cm-status.error{background:rgba(210,65,47,.13);border:1px solid rgba(210,65,47,.5);color:#F0A396}
+
+.cm-status .cm-status-body{flex:1;min-width:0}
+.cm-status .cm-status-link{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;
+  background:var(--red);color:#fff;border:0;border-radius:9px;
+  padding:8px 14px;font-family:inherit;font-size:12.5px;font-weight:700;
+  cursor:pointer;transition:.2s;
+}
+.cm-status .cm-status-link:hover{filter:brightness(1.12);transform:translateY(-1px)}
+
+/* success takeover */
+.cm-done{
+  display:none;text-align:center;padding:26px 8px 8px;
+}
+.cm-done.show{display:block;animation:cmStatusIn .45s ease}
+.cm-done .cm-check{
+  width:74px;height:74px;border-radius:50%;margin:0 auto 16px;
+  display:grid;place-items:center;font-size:34px;
+  background:radial-gradient(circle at 50% 40%,rgba(63,158,134,.3),rgba(63,158,134,.08));
+  border:2px solid rgba(63,158,134,.6);
+  box-shadow:0 0 0 10px rgba(63,158,134,.07),0 18px 40px -18px rgba(63,158,134,.7);
+  animation:cmPop .55s cubic-bezier(.2,.9,.3,1.2);
+}
+@keyframes cmPop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.09)}100%{transform:scale(1);opacity:1}}
+.cm-done h4{font-size:20px;margin-bottom:8px;color:#8FE0C4}
+.cm-done p{font-size:13.5px;max-width:400px;margin:0 auto 18px}
+.cm-done .cm-again{
+  background:transparent;border:1px solid var(--line-2);color:var(--cream);
+  border-radius:10px;padding:10px 20px;font-family:inherit;font-size:13px;
+  font-weight:700;cursor:pointer;transition:.2s;
+}
+.cm-done .cm-again:hover{background:rgba(243,236,224,.08);border-color:var(--cream)}
+
+/* ---------- quick contact strip inside modal ---------- */
+.cm-quick{
+  display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;
+  padding-top:16px;border-top:1px solid var(--line);
+}
+.cm-quick a,.cm-quick button{
+  display:flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:700;color:var(--cream-dim);
+  border:1px solid var(--line);background:rgba(243,236,224,.035);
+  border-radius:99px;padding:7px 13px;transition:.2s;
+  font-family:inherit;cursor:pointer;
+}
+.cm-quick a:hover,.cm-quick button:hover{
+  color:var(--gold);border-color:rgba(227,167,63,.5);background:rgba(227,167,63,.1);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:640px){
+  .cm-card{max-height:calc(100vh - 20px);border-radius:16px}
+  .cm-head{padding:20px 18px 16px}
+  .cm-head h3{font-size:17.5px}
+  .cm-head-av{width:54px;height:54px}
+  .cm-body{padding:18px 16px 22px}
+  .cm-field input[type=text],.cm-field input[type=email],.cm-field input[type=tel],
+  .cm-field select,.cm-field textarea{font-size:16px;padding:10px 12px}
+  .cm-submit{font-size:14px;padding:12px 16px}
+  .cm-quick a,.cm-quick button{font-size:11.5px;padding:6px 11px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .cm-card,#contactModal.open .cm-card{animation:none;opacity:1;transform:none}
+  .cm-head-bg img{animation:none}
+  #contactModal.open .cm-field{opacity:1;transform:none;animation:none}
+  .cm-done .cm-check{animation:none}
+  .cm-field.bad .cm-err{animation:none}
+}

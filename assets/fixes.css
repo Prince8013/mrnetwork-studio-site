@@ -1,0 +1,85 @@
+/* ============================================================
+   MrNetwork Studio v4 — fixes (mobile readability, RTL, spacing)
+   ============================================================ */
+
+/* selects: never truncate mid-word; keep the arrow clear of text */
+select{
+  text-overflow:ellipsis;
+  padding-inline-end:14px;
+  min-height:44px;
+}
+select option{background:#0B0D11;color:#F3ECE0}
+
+/* scene output: readable on small screens */
+.scene-out{font-size:13px;line-height:1.95;direction:rtl;text-align:right;unicode-bidi:plaintext}
+.scene-out .k{font-weight:700}
+@media (max-width:640px){
+  .scene-out{font-size:12.5px;line-height:1.9;padding:14px;max-height:360px}
+  .scene-out .d{display:inline-block;font-size:11.5px}
+}
+
+/* challenge counters: explicit Arabic phrasing, no slash ambiguity */
+.ch-top .ch-round,.ch-top .ch-score{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(8,9,11,.55);border:1px solid var(--line-2);
+  border-radius:999px;padding:5px 12px;
+}
+.ch-top b{font-size:13px}
+
+/* simulator buttons: breathing room */
+.switch-row .seg{padding:11px 18px;line-height:1.5}
+@media (max-width:640px){
+  .switch-row{gap:8px}
+  .switch-row .seg{flex:1 1 100%;text-align:center;padding:12px 14px}
+}
+
+/* gallery captions + unit tags: legible minimum */
+.gal-cap,.unit-tag,.tag{font-size:12px;line-height:1.6}
+@media (max-width:640px){
+  .gal-cap,.unit-tag,.tag{font-size:11.5px}
+}
+
+/* quotes: pre-filled state should never look like a missing block */
+.quote-out .q-t{font-size:14.5px}
+
+/* keep long Arabic words from breaking layout */
+.zc-out,.ch-setup,.ch-opt,.ziko-bubble{overflow-wrap:anywhere;word-break:break-word}
+
+/* gallery captions: always legible, never floating over a bright image */
+.gal-item .gi-cap{
+  background:linear-gradient(180deg,transparent,rgba(6,7,9,.92) 42%);
+  padding:22px 14px 12px;
+  text-shadow:0 1px 3px rgba(0,0,0,.9);
+  opacity:1;transform:none;
+}
+.gal-item::after{opacity:.55}
+
+/* simulator log: wrap long lines instead of clipping on narrow screens */
+.log{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  max-width:100%;
+}
+.log .l{white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:640px){
+  .log{font-size:11px;line-height:1.85;padding:11px;min-height:220px;max-height:300px}
+}
+
+/* simulator: single column on mobile so the log gets full width */
+@media (max-width:820px){
+  .sim{grid-template-columns:1fr;gap:16px}
+}
+
+/* mobile: tighten section padding so nothing hugs the edge */
+@media (max-width:480px){
+  .wrap{padding-inline:16px}
+  .zcard{padding:14px}
+  .ch-top{font-size:12px}
+}
+
+/* ==== حالة الوحدات على الصفحة الرئيسية (شفافية: شغّال / جزئي / مش مبني) ==== */
+.mod .mod-state{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:11px;line-height:1.6;padding:3px 8px;border-radius:5px;border:1px solid var(--line);color:var(--muted)}
+.mod .mod-state.soon{color:#cf8f8f;border-color:rgba(214,69,69,.32);background:rgba(214,69,69,.06)}
+.mod .mod-open{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:11.5px;line-height:1.6;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(227,167,63,.35);padding-bottom:1px;transition:color .2s,border-color .2s}
+.mod .mod-open:hover{color:#fff;border-color:#fff}
